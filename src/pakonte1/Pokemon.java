@@ -42,4 +42,38 @@ public abstract class Pokemon {
 	            this.limenis = limenis;
 	        }
 	    }
+	    
+	    public abstract void uzbrukt(Pokemon pretinieks);
+	    
+	    public void runat() {
+	        System.out.println(vards + " saka: Pokemon!");
+	    }
+	    
+	    public void sanemtBojajumus(int bojajumi) {
+	        if (bojajumi > 0) {
+	            dzivibas = Math.max(0, dzivibas - bojajumi);
+	        }
+	    }
+	    
+	    public void izarstet() {
+	        dzivibas = maksDzivibas;
+	    }
+	    
+	    public boolean irDzivs() {
+	        return dzivibas > 0;
+	    }
+	    
+	    public void palielinatLimeni() {
+	        limenis++;
+	        maksDzivibas += 10;
+	        dzivibas = maksDzivibas;
+	    }
+	    
+	    public String raditInformaciju() {
+	        return "Vards: " + vards +
+	               "\nTreneris: " + treneris +
+	               "\nLimenis: " + limenis +
+	               "\nDzivibas: " + dzivibas +
+	               "/" + maksDzivibas;
+	    }
 }
