@@ -4,7 +4,6 @@ import java.util.Random;
 
 public class ElektriskaisP extends Pokemon {
 
-	private Random rand = new Random();
 
 	public ElektriskaisP(String vards, String treneris) {
 		super(vards, treneris);

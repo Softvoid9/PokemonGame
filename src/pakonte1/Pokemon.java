@@ -1,5 +1,9 @@
 package pakonte1;
 
+import java.util.Random;
+
+import javax.swing.JOptionPane;
+
 public abstract class Pokemon {
 
 	private String vards;
@@ -8,72 +12,143 @@ public abstract class Pokemon {
 	private int dzivibas;
 	private int maksDzivibas;
 
-	public Pokemon(String vards, String treneris) {
+	private String speja;
+	private String[] uzbrukumi;
+	private int[] bojajumi;
+
+	private boolean izlaistGajienu = false;
+	private boolean spejaIzmantota = false;
+
+	private Random rand = new Random();
+
+	public Pokemon(String vards, String treneris, int limenis, int dzivibas, String speja, String[] uzbrukumi,
+			int[] bojajumi) {
 		this.vards = vards;
 		this.treneris = treneris;
-		this.limenis = 1;
-		this.dzivibas = 100;
-		this.maksDzivibas = 100;
+		this.limenis = limenis;
+		this.dzivibas = dzivibas;
+		this.maksDzivibas = dzivibas;
+		this.speja = speja;
+		this.uzbrukumi = uzbrukumi;
+		this.bojajumi = bojajumi;
 	}
-	 public String dabutVards() {
-	        return vards;
-	    }
 
-	    public String dabutTreneris() {
-	        return treneris;
-	    }
+	public String dabutVards() {
+		return vards;
+	}
 
-	    public int dabutLimenis() {
-	        return limenis;
-	    }
+	public String dabutTreneris() {
+		return treneris;
+	}
 
-	    public int dabutDzivibas() {
-	        return dzivibas;
-	    }
-	    
-	    public void lietotVards(String vards) {
-	        if (vards != null && !vards.trim().isEmpty()) {
-	            this.vards = vards;
-	        }
-	    }
+	public int dabutLimenis() {
+		return limenis;
+	}
 
-	    public void lietotLimenis(int limenis) {
-	        if (limenis > 0) {
-	            this.limenis = limenis;
-	        }
-	    }
-	    
-	    public abstract void uzbrukt(Pokemon pretinieks);
-	    
-	    public void runat() {
-	        System.out.println(vards + " saka: Pokemon!");
-	    }
-	    
-	    public void sanemtBojajumus(int bojajumi) {
-	        if (bojajumi > 0) {
-	            dzivibas = Math.max(0, dzivibas - bojajumi);
-	        }
-	    }
-	    
-	    public void izarstet() {
-	        dzivibas = maksDzivibas;
-	    }
-	    
-	    public boolean irDzivs() {
-	        return dzivibas > 0;
-	    }
-	    
-	    public void palielinatLimeni() {
-	        limenis++;
-	        maksDzivibas += 10;
-	        dzivibas = maksDzivibas;
-	    }
-	    
-	    public String raditInformaciju() {
-	        return "Vards: " + vards +
-	               "\nTreneris: " + treneris +
-	               "\nLimenis: " + limenis +
-	               "\nDzivibas: " + dzivibas +
-	               "/" + maksDzivibas;
-	    }
+	public int dabutDzivibas() {
+		return dzivibas;
+	}
+
+	public int dabutMaksDzivibas() {
+		return maksDzivibas;
+	}
+
+	public String dabutSpeja() {
+		return speja;
+	}
+
+	public String dabutUzbrukumu(int indekss) {
+		return uzbrukumi[indekss];
+	}
+
+	public void sanemtBojajumus(int bojajumi) {
+		if (bojajumi > 0) {
+			dzivibas = Math.max(0, dzivibas - bojajumi);
+		}
+	}
+
+	public void izarstet(int daudzums) {
+		dzivibas += daudzums;
+
+		if (dzivibas > maksDzivibas) {
+			dzivibas = maksDzivibas;
+		}
+	}
+
+	public boolean irDzivs() {
+		return dzivibas > 0;
+	}
+
+	public void izlaistNakamGajienu() {
+		izlaistGajienu = true;
+	}
+
+	public boolean vaiJizlaizGajiens() {
+		if (izlaistGajienu) {
+			izlaistGajienu = false;
+			return true;
+		}
+
+		return false;
+	}
+
+	public int izveletiesUzbrukumu() {
+		String[] izveles = new String[uzbrukumi.length];
+
+		for (int i = 0; i < uzbrukumi.length; i++) {
+			izveles[i] = uzbrukumi[i] + " - " + bojajumi[i] + " bojajumi";
+		}
+
+		int izvele = JOptionPane.showOptionDialog(null, vards + " uzbrukumu izvele:", "Pokemonu cinas",
+				JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
+
+		return izvele;
+	}
+
+	public abstract int aprekinatTipaModifikatoru(int pamataBojajumi, Pokemon pretinieks);
+
+	public int aprekinatBojajumus(int uzbrukumaIndekss, Pokemon pretinieks) {
+		int rezultats = aprekinatTipaModifikatoru(bojajumi[uzbrukumaIndekss], pretinieks);
+
+		if (pretinieks.dabutSpeja().equals("Intimidate")) {
+			rezultats -= 5;
+		}
+
+		if (rezultats < 1) {
+			rezultats = 1;
+		}
+
+		return rezultats;
+	}
+
+	public void aktivizetSpeju(Pokemon pretinieks) {
+		if (speja.equals("Static") && rand.nextInt(100) < 20) {
+			pretinieks.izlaistNakamGajienu();
+
+			JOptionPane.showMessageDialog(null, pretinieks.dabutVards() + " ir paralizets!");
+		}
+		if (speja.equals("Elektrības absorbcija") && dzivibas <= maksDzivibas / 2 && !spejaIzmantota) {
+			izarstet(10);
+			spejaIzmantota = true;
+		}
+		if (speja.equals("Ūdens absorbcija") && dzivibas <= maksDzivibas / 2 && !spejaIzmantota) {
+			izarstet(10);
+			spejaIzmantota = true;
+		}
+	}
+
+	public String raditInformaciju() {
+		String teksts = "Pokemon: " + vards 
+				+ "\nTreneris: " + treneris 
+				+ "\nLimenis: " + limenis 
+				+ "\nHP: " + dzivibas + "/" + maksDzivibas 
+				+ "\nSpeja: " + speja 
+				+ "\nUzbrukumi:\n";
+
+		for (int i = 0; i < uzbrukumi.length; i++) {
+			teksts += uzbrukumi[i] + " - " + bojajumi[i] + " bojajumi\n";
+		}
+
+		return teksts;
+	}
 }
