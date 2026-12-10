@@ -4,21 +4,24 @@ import java.util.Random;
 
 public class ElektriskaisP extends Pokemon {
 
-
-	public ElektriskaisP(String vards, String treneris) {
-		super(vards, treneris);
+	public ElektriskaisP(String vards, String treneris, int veids) {
+		super(vards, treneris, 1, iegutHP(veids), iegutSpeju(veids), iegutUzbrukumus(veids), iegutBojajumus(veids));
 	}
 
-	public void uzbrukt(Pokemon pretinieks) {
-		
-		int bojajumi = 15 + rand.nextInt(16);
-		
-		 System.out.println(
-				 dabutVards() + " izmanto elektrisko uzbrukumu!");
-		 pretinieks.sanemtBojajumus(bojajumi);
+	private static int iegutHP(int veids) {
+		int[] hp = { 35, 60, 65, 65 };
+		return hp[veids];
 	}
-	public void runatElek() {
-	        System.out.println(dabutVards() + " saka: Pika Pika!");
+	
+	  private static String iegutSpeju(int veids) {
+	        String[] spejas = {
+	            "Static",
+	            "Static",
+	            "Elektrības absorbcija",
+	            "Static"
+	        };
+
+	        return spejas[veids];
 	    }
 
 }
