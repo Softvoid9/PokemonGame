@@ -80,13 +80,44 @@ public class Pokedatnis {
 		}
 
 	}
-	 public void cinities(Pokemon p1, Pokemon p2) {
-		 
-	 }
+
+	public void cinities(Pokemon p1, Pokemon p2) {
+		Pokemon aktivais = p1;
+		Pokemon pretinieks = p2;
+
+		while (p1.irDzivs() && p2.irDzivs()) {
+
+			if (aktivais.vaiJizlaizGajiens()) {
+				JOptionPane.showMessageDialog(null, aktivais.dabutVards() + " ir paralizēts un izlaiž gājienu!");
+			} else {
+				int uzbrukums = aktivais.izveletiesUzbrukumu();
+
+				if (uzbrukums < 0) {
+					uzbrukums = 0;
+				}
+
+				int bojajumi = aktivais.aprekinatBojajumus(uzbrukums, pretinieks);
+
+				pretinieks.sanemtBojajumus(bojajumi);
+
+				aktivais.aktivizetSpeju(pretinieks);
+
+				JOptionPane.showMessageDialog(null,
+						aktivais.dabutVards() + " izmanto " + aktivais.dabutUzbrukumu(uzbrukums) + "!\n\n"
+								+ pretinieks.dabutVards() + " saņem " + bojajumi + " bojājumus." + "\n\n"
+								+ p1.dabutVards() + ": " + p1.dabutDzivibas() + "/" + p1.dabutMaksDzivibas() + " DP"
+								+ "\n" + p2.dabutVards() + ": " + p2.dabutDzivibas() + "/" + p2.dabutMaksDzivibas()
+								+ " DP");
+			}
+			Pokemon pagaidu = aktivais;
+			aktivais = pretinieks;
+			pretinieks = pagaidu;
+		}
+	}
 
 	public static void main(String[] args) {
-		  Pokedatnis spele = new Pokedatnis();
-	      spele.saktSpeli();
+		Pokedatnis spele = new Pokedatnis();
+		spele.saktSpeli();
 	}
 
 }
