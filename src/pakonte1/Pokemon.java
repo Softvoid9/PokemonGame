@@ -110,7 +110,7 @@ public abstract class Pokemon {
 	public int aprekinatBojajumus(int uzbrukumaIndekss, Pokemon pretinieks) {
 		int rezultats = aprekinatTipaModifikatoru(bojajumi[uzbrukumaIndekss], pretinieks);
 
-		if (pretinieks.dabutSpeja().equals("Intimidate")) {
+		if (pretinieks.dabutSpeja().equals("Iebiedēšana")) {
 			rezultats -= 5;
 		}
 
@@ -122,7 +122,7 @@ public abstract class Pokemon {
 	}
 
 	public void aktivizetSpeju(Pokemon pretinieks) {
-		if (speja.equals("Static") && rand.nextInt(100) < 20) {
+		if (speja.equals("Statiskā elektrība") && rand.nextInt(100) < 20) {
 			pretinieks.izlaistNakamGajienu();
 
 			JOptionPane.showMessageDialog(null, pretinieks.dabutVards() + " ir paralizets!");

@@ -11,13 +11,13 @@ public class UdensP extends Pokemon {
 		int rezultats = pamataBojajumi;
 
 		if (dabutDzivibas() <= dabutMaksDzivibas() / 3) {
-			rezultats += 10;
+			rezultats += 7;
 		}
 		return rezultats;
 	}
 	
 	 private static int iegutHP(int veids) {
-	        int[] hp = {44, 79, 95, 130};
+		 int[] hp = { 85, 110, 120, 130 };
 	        return hp[veids];
 	    }
 	 private static String iegutSpeju(int veids) {
@@ -42,10 +42,10 @@ public class UdensP extends Pokemon {
 	    }
 	 private static int[] iegutBojajumus(int veids) {
 	        int[][] bojajumi = {
-	            {15, 20, 25},
-	            {15, 20, 35},
-	            {25, 25, 35},
-	            {15, 30, 35}
+	        		{ 14, 18, 22 },
+					{ 15, 20, 26 },
+					{ 18, 22, 28 },
+					{ 15, 23, 27 }
 	        };
 
 	        return bojajumi[veids];

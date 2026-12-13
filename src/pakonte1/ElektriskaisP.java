@@ -15,7 +15,7 @@ public class ElektriskaisP extends Pokemon {
         return rezultats;
     }
 	private static int iegutHP(int veids) {
-		int[] hp = { 35, 60, 65, 65 };
+		int[] hp = { 75, 95, 100, 105 };
 		return hp[veids];
 	}
 	
@@ -41,10 +41,10 @@ public class ElektriskaisP extends Pokemon {
 	    }
 	  private static int[] iegutBojajumus(int veids) {
 	        int[][] bojajumi = {
-	            {15, 25, 10},
-	            {20, 25, 35},
-	            {15, 25, 35},
-	            {20, 25, 35}
+	        		{ 14, 20, 12 },
+					{ 16, 22, 26 },
+					{ 15, 22, 28 },
+					{ 17, 23, 28 }	
 	        };
 
 	        return bojajumi[veids];

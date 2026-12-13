@@ -109,17 +109,34 @@ public class Pokedatnis {
 		Image merogotsAttels = originalaIkona.getImage().getScaledInstance(180, 180, Image.SCALE_SMOOTH);
 		return new ImageIcon(merogotsAttels);
 	}
+	
+	private String ievaditTreneraVardu(String zinojums) {
+		while (true) {
+			String vards = JOptionPane.showInputDialog(zinojums);
 
+			if (vards == null) {
+				return null;
+			}
+
+			if (vards.matches("[\\p{L}]+")) {
+				return vards;
+			}
+
+			JOptionPane.showMessageDialog(null,
+					"Vārdā drīkst izmantot tikai burtus (bez cipariem, atstarpēm un simboliem)!",
+					"Nepareiza ievade", JOptionPane.WARNING_MESSAGE);
+		}
+	}
 	public void speletDiviem() {
-		String treneris1 = JOptionPane.showInputDialog("1. spēlētāja vārds:");
+		String treneris1 = ievaditTreneraVardu("1. spēlētāja vārds:");
 
-		if (treneris1 == null || treneris1.trim().isEmpty()) {
+		if (treneris1 == null) {
 			return;
 		}
 
-		String treneris2 = JOptionPane.showInputDialog("2. spēlētāja vārds:");
+		String treneris2 = ievaditTreneraVardu("2. spēlētāja vārds:");
 
-		if (treneris2 == null || treneris2.trim().isEmpty()) {
+		if (treneris2 == null) {
 			return;
 		}
 
@@ -240,6 +257,10 @@ public class Pokedatnis {
 			aktivais = pretinieks;
 			pretinieks = pagaidu;
 		}
+		Pokemon uzvaretajs = p1.irDzivs() ? p1 : p2;
+		JOptionPane.showMessageDialog(null,
+				"Uzvarēja " + uzvaretajs.dabutTreneris() + " ar pokemonu " + uzvaretajs.dabutVards() + "!",
+				"Uzvara!", JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	public static void main(String[] args) {
