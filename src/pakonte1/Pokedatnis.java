@@ -1,23 +1,112 @@
 package pakonte1;
 
+import java.awt.Image;
+import java.io.File;
+
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class Pokedatnis {
+	private static final String BILZU_MAPE = "pokemon_bildes";
 	public void saktSpeli() {
 		while (true) {
-			String[] izveles = { "Spēlēt diviem spēlētājiem", "Iziet" };
+			String[] izveles = { "Spēlēt diviem spēlētājiem", "Par pokemoniem" , "Iziet" };
 
 			int izvele = JOptionPane.showOptionDialog(null, "Pokemonu spēle", "Galvenā izvēlne",
 					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, izveles, izveles[0]);
 
 			if (izvele == 0) {
 				speletDiviem();
+			} else if (izvele == 1){
+				parPokemoniem();
+			}else {
+				break;
+			}
+		}
+	}
+	public void parPokemoniem() {
+		String noteikumi = "SPĒLES NOTEIKUMI:\n"
+				+ "1. Divi spēlētāji ievada savus vārdus un izvēlas atšķirīgus Pokemonu tipus (Elektriskais vai Ūdens).\n"
+				+ "2. Katrs spēlētājs izvēlas vienu Pokemonu no sava tipa saraksta.\n"
+				+ "3. Gājienos spēlētāji izvēlas uzbrukumu. Elektriskie pokemoni dod dubultus bojājumus Ūdens pokemoniem.\n"
+				+ "4. Dažām spējām ir īpašs efekts (piemēram, paralīze vai dzīvību atjaunošana pie zema HP).\n"
+				+ "5. Uzvar tas, kura Pokemons pirmais paliek dzīvs (HP > 0).\n\n"
+				+ "Izvēlies, kurus Pokemonus vēlies apskatīt:";
+		
+		String[] kategorijas = { "Skatīt Ūdens pokemonus", "Skatīt Elektriskos pokemonus", "Atpakaļ" };
+		
+		while (true) {
+			int izvele = JOptionPane.showOptionDialog(null, noteikumi, "Par pokemoniem",
+					JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, kategorijas, kategorijas[0]);
+			
+			if (izvele == 0) {
+				skatitTipaPokemonus(1);
+			}else if (izvele == 1) {
+				skatitTipaPokemonus(0);
 			} else {
 				break;
 			}
 		}
 	}
+	public void skatitTipaPokemonus(int tips) {
+		String[] elektriskie = { "Pikachu", "Raichu", "Jolteon", "Electabuzz" };
+		String[] udens = { "Squirtle", "Blastoise", "Gyarados", "Lapras" };
+		
+		String[] elektriskieFaili = { "Pikachu.png", "Raichu.png", "Jolteon.png", "Electabuzz.png" };
+		String[] udensFaili = { "Squirtle.png", "Blastoise.png", "Gyarados.png", "Lapras.png" };
+		
+		String[] vardi = (tips == 0) ? elektriskie : udens;
+		String[] faili = (tips == 0) ? elektriskieFaili : udensFaili;
+		String virsraksts = (tips == 0) ? "Elektriskie pokemoni" : "Ūdens pokemoni";
 
+		while (true) {
+			String[] opcijas = new String[vardi.length + 1];
+			System.arraycopy(vardi, 0, opcijas, 0, vardi.length);
+			opcijas[vardi.length] = "Atpakaļ";
+
+			int izvele = JOptionPane.showOptionDialog(null, "Izvēlies pokemonu, kuru apskatīt:", virsraksts,
+					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opcijas, opcijas[0]);
+
+			if (izvele < 0 || izvele == vardi.length) {
+				break;
+			}
+			Pokemon paraugs = (tips == 0)
+					? new ElektriskaisP(vardi[izvele], "Paraugs", izvele)
+					: new UdensP(vardi[izvele], "Paraugs", izvele);
+
+			ImageIcon ikona = ieladetPikemonaBildes(faili[izvele]);
+
+			String apraksts = "Vārds: " + paraugs.dabutVards() + "\n"
+					+ "Tips: " + ((tips == 0) ? "Elektriskais" : "Ūdens") + "\n"
+					+ "HP: " + paraugs.dabutMaksDzivibas() + "\n"
+					+ "Spēja: " + paraugs.dabutSpeja() + "\n"
+					+ "Uzbrukumi:\n" + paraugs.raditInformaciju().substring(paraugs.raditInformaciju().indexOf("Uzbrukumi:\n") + 11);
+			
+			if (ikona != null) {
+				JOptionPane.showMessageDialog(null, apraksts, paraugs.dabutVards(),
+						JOptionPane.INFORMATION_MESSAGE, ikona);
+			} else {
+				JOptionPane.showMessageDialog(null,
+						apraksts + "\n(Bilde nav atrasta mapē '" + BILZU_MAPE + "/" + faili[izvele] + "')",
+						paraugs.dabutVards(), JOptionPane.INFORMATION_MESSAGE);
+			}
+		}
+		
+	}
+	
+	private ImageIcon ieladetPikemonaBildes(String failaNosaukums) {
+		File fails = new File(BILZU_MAPE, failaNosaukums);
+		if (!fails.exists()) {
+			return null;
+		}
+		ImageIcon originalaIkona = new ImageIcon(fails.getAbsolutePath());
+		if (originalaIkona.getIconWidth() <= 0) {
+			return null;
+		}
+		Image merogotsAttels = originalaIkona.getImage().getScaledInstance(180, 180, Image.SCALE_SMOOTH);
+		return new ImageIcon(merogotsAttels);
+	}
+	
 	public void speletDiviem() {
 		String treneris1 = JOptionPane.showInputDialog("1. spēlētāja vārds:");
 
