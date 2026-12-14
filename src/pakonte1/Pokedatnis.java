@@ -263,12 +263,19 @@ public class Pokedatnis {
 				int bojajumi = aktivais.aprekinatBojajumus(uzbrukums, pretinieks);
 
 				pretinieks.sanemtBojajumus(bojajumi);
-
+				
+				String rezultats;
+				if (bojajumi == 0) {
+					rezultats = "Garām! Uzbrukums netrāpīja.";
+				} else {
 				aktivais.aktivizetSpeju(pretinieks);
-
+				
+				rezultats = (aktivais.bijaKritisks() ? "Kritisks trieciens!\n" : "") + pretinieks.dabutVards()+ " saņem " + bojajumi + " bojājumus.";
+				
+				}	
+				
 				JOptionPane.showMessageDialog(null,
-						aktivais.dabutVards() + " izmanto " + aktivais.dabutUzbrukumu(uzbrukums) + "!\n\n"
-								+ pretinieks.dabutVards() + " saņem " + bojajumi + " bojājumus." + "\n\n"
+						aktivais.dabutVards() + " izmanto " + aktivais.dabutUzbrukumu(uzbrukums) + "!\n\n" + rezultats + "\n\n"
 								+ p1.dabutVards() + ": " + p1.dabutDzivibas() + "/" + p1.dabutMaksDzivibas() + " DP"
 								+ "\n" + p2.dabutVards() + ": " + p2.dabutDzivibas() + "/" + p2.dabutMaksDzivibas()
 								+ " DP");

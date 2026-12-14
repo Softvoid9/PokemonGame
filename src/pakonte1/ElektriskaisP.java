@@ -9,7 +9,7 @@ public class ElektriskaisP extends Pokemon {
         int rezultats = pamataBojajumi;
 
         if (pretinieks instanceof UdensP) {
-            rezultats *= 2;
+            rezultats *= 1.5;
         }
 
         return rezultats;

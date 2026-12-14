@@ -10,8 +10,8 @@ public class UdensP extends Pokemon {
 	public int aprekinatTipaModifikatoru(int pamataBojajumi, Pokemon pretinieks) {
 		int rezultats = pamataBojajumi;
 
-		if (dabutDzivibas() <= dabutMaksDzivibas() / 3) {
-			rezultats += 7;
+		if (dabutSpeja().equals("Plūdi") && dabutDzivibas() <= dabutMaksDzivibas() / 3) {
+			rezultats += 5;
 		}
 		return rezultats;
 	}

@@ -18,7 +18,11 @@ public abstract class Pokemon {
 
 	private boolean izlaistGajienu = false;
 	private boolean spejaIzmantota = false;
-
+	
+	private boolean kritisksTrieciens = false;
+	private static final int promasaIespeja = 25;
+	private static final int kritiskaIespeja = 15;
+	
 	private Random rand = new Random();
 
 	public Pokemon(String vards, String treneris, int limenis, int dzivibas, String speja, String[] uzbrukumi,
@@ -112,10 +116,26 @@ public abstract class Pokemon {
 	}
 
 	public abstract int aprekinatTipaModifikatoru(int pamataBojajumi, Pokemon pretinieks);
+	
+	public boolean bijaKritisks() {
+		return kritisksTrieciens;
+	}
 
 	public int aprekinatBojajumus(int uzbrukumaIndekss, Pokemon pretinieks) {
+		kritisksTrieciens = false;
+		
+		if (rand.nextInt(100) < promasaIespeja) {
+			return 0;
+		}
+		
 		int rezultats = aprekinatTipaModifikatoru(bojajumi[uzbrukumaIndekss], pretinieks);
-
+		
+		if (rand.nextInt(100) < kritiskaIespeja) {
+			kritisksTrieciens = true;
+			rezultats = rezultats * 3 / 2;
+		}
+		
+		
 		if (pretinieks.dabutSpeja().equals("Iebiedēšana")) {
 			rezultats -= 5;
 		}
@@ -128,6 +148,10 @@ public abstract class Pokemon {
 	}
 
 	public void aktivizetSpeju(Pokemon pretinieks) {
+		if (speja.equals("Plūdi") && dzivibas <= maksDzivibas / 3 && !spejaIzmantota) {
+			spejaIzmantota = true;
+			JOptionPane.showMessageDialog(null, vards + " aktivizēja 'Plūdi': uzbrukumi tagad ir par 7 stiprāki!");
+		}
 		if (speja.equals("Statiskā elektrība") && rand.nextInt(100) < 20) {
 			pretinieks.izlaistNakamGajienu();
 			JOptionPane.showMessageDialog(null, pretinieks.dabutVards() + " ir paralizets!");
@@ -141,8 +165,11 @@ public abstract class Pokemon {
 				
 		}
 		if (speja.equals("Ūdens absorbcija") && dzivibas <= maksDzivibas / 2 && !spejaIzmantota) {
-			izarstet(10);
+			int atjaunots = izarstet(10);
 			spejaIzmantota = true;
+			if(atjaunots > 0) {
+				JOptionPane.showMessageDialog(null,vards + " aktivizēja 'Ūdens absorbcija' un atjaunoja " + atjaunots + " DP!");
+			}
 		}
 	}
 	
