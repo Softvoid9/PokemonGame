@@ -32,6 +32,11 @@ public abstract class Pokemon {
 		this.uzbrukumi = uzbrukumi;
 		this.bojajumi = bojajumi;
 	}
+	public void atjaunotKaujai() {
+		this.dzivibas = this.maksDzivibas;
+		this.izlaistGajienu = false;
+		this.spejaIzmantota = false;
+	}
 
 	public String dabutVards() {
 		return vards;
@@ -67,12 +72,13 @@ public abstract class Pokemon {
 		}
 	}
 
-	public void izarstet(int daudzums) {
-		dzivibas += daudzums;
-
-		if (dzivibas > maksDzivibas) {
-			dzivibas = maksDzivibas;
+	public int izarstet(int daudzums) {
+		if (daudzums <= 0) {
+			return 0;
 		}
+		int pirms = dzivibas;
+		dzivibas = Math.min(maksDzivibas, dzivibas + daudzums);
+		return dzivibas - pirms;
 	}
 
 	public boolean irDzivs() {
@@ -124,19 +130,22 @@ public abstract class Pokemon {
 	public void aktivizetSpeju(Pokemon pretinieks) {
 		if (speja.equals("Statiskā elektrība") && rand.nextInt(100) < 20) {
 			pretinieks.izlaistNakamGajienu();
-
 			JOptionPane.showMessageDialog(null, pretinieks.dabutVards() + " ir paralizets!");
 		}
 		if (speja.equals("Elektrības absorbcija") && dzivibas <= maksDzivibas / 2 && !spejaIzmantota) {
-			izarstet(10);
+			int atjaunots = izarstet(10);
 			spejaIzmantota = true;
+			if(atjaunots > 0) {
+				JOptionPane.showMessageDialog(null,vards + " aktivizēja 'Elektrības absorbcija' un atjaunoja " + atjaunots + " DP!");
+			}
+				
 		}
 		if (speja.equals("Ūdens absorbcija") && dzivibas <= maksDzivibas / 2 && !spejaIzmantota) {
 			izarstet(10);
 			spejaIzmantota = true;
 		}
 	}
-
+	
 	public String raditInformaciju() {
 		String teksts = "Pokemon: " + vards 
 				+ "\nTreneris: " + treneris 

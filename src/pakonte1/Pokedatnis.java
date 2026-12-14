@@ -2,7 +2,6 @@ package pakonte1;
 
 import java.awt.Image;
 import java.io.File;
-
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
@@ -109,7 +108,7 @@ public class Pokedatnis {
 		Image merogotsAttels = originalaIkona.getImage().getScaledInstance(180, 180, Image.SCALE_SMOOTH);
 		return new ImageIcon(merogotsAttels);
 	}
-	
+
 	private String ievaditTreneraVardu(String zinojums) {
 		while (true) {
 			String vards = JOptionPane.showInputDialog(zinojums);
@@ -123,10 +122,11 @@ public class Pokedatnis {
 			}
 
 			JOptionPane.showMessageDialog(null,
-					"Vārdā drīkst izmantot tikai burtus (bez cipariem, atstarpēm un simboliem)!",
-					"Nepareiza ievade", JOptionPane.WARNING_MESSAGE);
+					"Vārdā drīkst izmantot tikai burtus (bez cipariem, atstarpēm un simboliem)!", "Nepareiza ievade",
+					JOptionPane.WARNING_MESSAGE);
 		}
 	}
+
 	public void speletDiviem() {
 		String treneris1 = ievaditTreneraVardu("1. spēlētāja vārds:");
 
@@ -168,15 +168,35 @@ public class Pokedatnis {
 		Pokemon pokemon2 = (tips2 == 0) ? new ElektriskaisP(elektriskie[indekss2], treneris2, indekss2)
 				: new UdensP(udens[indekss2], treneris2, indekss2);
 
-		paraditPokemonuArBildes(tips1, indekss1, pokemon1.raditInformaciju(),
-				"1. spēlētāja pokemons: " + pokemon1.dabutVards());
-		paraditPokemonuArBildes(tips2, indekss2, pokemon2.raditInformaciju(),
-				"2. spēlētāja pokemons: " + pokemon2.dabutVards());
+		boolean pirmaCina = true;
+		while (true) {
+			if (!pirmaCina) {
+				pokemon1.atjaunotKaujai();
+				pokemon2.atjaunotKaujai();
+			}
+			pirmaCina = false;
 
-		JOptionPane.showMessageDialog(null, pokemon1.raditInformaciju() + "\n------------------\n"
-				+ pokemon2.raditInformaciju() + "\nSākums cīņai!");
+			paraditPokemonuArBildes(tips1, indekss1, pokemon1.raditInformaciju(),
+					"1. spēlētāja pokemons: " + pokemon1.dabutVards());
+			paraditPokemonuArBildes(tips2, indekss2, pokemon2.raditInformaciju(),
+					"2. spēlētāja pokemons: " + pokemon2.dabutVards());
 
-		cinities(pokemon1, pokemon2);
+			JOptionPane.showMessageDialog(null, pokemon1.raditInformaciju() + "\n------------------\n"
+					+ pokemon2.raditInformaciju() + "\nSākums cīņai!");
+
+			cinities(pokemon1, pokemon2);
+			
+			String[] revansaIzveles = { "Spēlēt vēlreiz (tie paši spēlētāji)", "Galvenā izvēlne" };
+			int revanss = JOptionPane.showOptionDialog(null, "Vai vēlaties revanšu ar tiem pašiem treneriem un pokemoniem?", "Cīņa beigusies",
+					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null,
+					revansaIzveles,
+					revansaIzveles[0]);
+			
+			if (revanss != 0) {
+				break;
+			}
+		}
+
 	}
 
 	private void paraditPokemonuArBildes(int tips, int indekss, String teksts, String virsraksts) {
@@ -259,8 +279,8 @@ public class Pokedatnis {
 		}
 		Pokemon uzvaretajs = p1.irDzivs() ? p1 : p2;
 		JOptionPane.showMessageDialog(null,
-				"Uzvarēja " + uzvaretajs.dabutTreneris() + " ar pokemonu " + uzvaretajs.dabutVards() + "!",
-				"Uzvara!", JOptionPane.INFORMATION_MESSAGE);
+				"Uzvarēja " + uzvaretajs.dabutTreneris() + " ar pokemonu " + uzvaretajs.dabutVards() + "!", "Uzvara!",
+				JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	public static void main(String[] args) {
