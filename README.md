@@ -2,8 +2,12 @@
 
 ## Funkcionalitāte
 
-- **Galvenā izvēlne:**
-  - *Spēlēt diviem spēlētājiem* — divu spēlētāju cīņas režīms.
-  - *Noteikumi* - īss spēles noteikumu apraksts.
-   - *Par pokemoniem* -  iebūvēts katalogs ar elektrisko un ūdens Pokemonu aprakstiem, uzbrukumiem un attēliem.
-   - *Iziet* - spēles aizvēršana.
+- **Klases**
+  - *Pokedatnis* — satur programmas main daļu.
+  - *UdensP* - apakšklases.
+   - *ElektriskaisP* -  apakšklases.
+   - *Pokemon* - abstrakta bāzes klase.
+- **Projektas iespaeja**
+   - *Apskatīt pokemonu ar foto*
+   - *Izlasit noteikumus par programmu*
+   - *Cinities ar savu pretinieku un var panem revanšs ja tu zaudeji*
