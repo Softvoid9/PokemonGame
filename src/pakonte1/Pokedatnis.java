@@ -22,7 +22,7 @@ public class Pokedatnis {
 			if (izvele == 0) {
 				speletDiviem();
 			} else if (izvele == 1) {
-				radadītNoteikumi();
+				radaditNoteikumi();
 			} else if (izvele == 2) {
 				parPokemoniem();
 			} else {
@@ -31,7 +31,7 @@ public class Pokedatnis {
 		}
 	}
 
-	public void radadītNoteikumi() {
+	public void radaditNoteikumi() {
 		String noteikumi = "SPĒLES NOTEIKUMI:\n"
 				+ "1. Divi spēlētāji ievada savus vārdus un izvēlas atšķirīgus Pokemonu tipus.\n"
 				+ "2. Katrs spēlētājs izvēlas vienu Pokemonu no sava tipa saraksta.\n"
